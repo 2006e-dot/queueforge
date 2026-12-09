@@ -89,10 +89,12 @@ def parse_tool_call(data, available):
 
 
 def choose_step(question, evidence, available, *, send=urlopen):
-    secret = os.environ.get("GROQ_API_KEY")
+    # Dashboards often keep a trailing newline or space when a key is pasted; a header containing one
+    # makes urllib raise ValueError before any request is sent.
+    secret = (os.environ.get("GROQ_API_KEY") or "").strip()
     if not secret:
         return None
-    model = os.environ.get("GROQ_MODEL") or "openai/gpt-oss-20b"
+    model = (os.environ.get("GROQ_MODEL") or "").strip() or "openai/gpt-oss-20b"
     redacted = re.sub(
         r"https?://\S+|\b[^\s@]+@[^\s@]+\.[^\s@]+\b|\b[A-Za-z\d_-]{20,}\b",
         "[redacted]", question, flags=re.IGNORECASE,
