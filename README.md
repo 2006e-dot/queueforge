@@ -2,9 +2,13 @@
 
 QueueForge is a multi-tenant job queue and scheduler with a live React dashboard and MongoDB as its only data store.
 
+**Live demo:** https://queueforge-api-74xq.onrender.com · [API docs](https://queueforge-api-74xq.onrender.com/docs/) · [Health check](https://queueforge-api-74xq.onrender.com/api/health)
+
+> Hosted on Render's free plan, so the first request after 15 minutes of inactivity can take up to a minute while the service wakes up.
+
 ![QueueForge dashboard walkthrough](docs/demo.gif)
 
-The demo workspace opens when you visit the app. Sign up to create projects and run real jobs. Follow the [deployment guide](docs/deployment.md) to get a public URL for your instance.
+The demo workspace opens when you visit the app. Sign up to create projects and run real jobs. Follow the [deployment guide](docs/deployment.md) to deploy your own instance.
 
 ## Run locally
 
