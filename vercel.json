@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:shared && npm run build -w @queueforge/frontend",
+  "outputDirectory": "apps/frontend/dist",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://queueforge-api.onrender.com/api/:path*" },
+    { "source": "/docs/:path*", "destination": "https://queueforge-api.onrender.com/docs/:path*" },
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  ]
+}

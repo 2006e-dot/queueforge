@@ -1,30 +1,29 @@
+# Free deployment: one Docker web service runs the API, the Python LangGraph agent and (RUN_WORKER=true)
+# the job worker. Render's free plan has no background workers, and free services sleep after 15 minutes
+# without traffic; queued jobs run once the service wakes. For always-on processing, switch plan to starter
+# and run the worker as its own service.
 services:
   - type: web
     name: queueforge-api
     runtime: docker
-    plan: starter
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: RUN_WORKER
+        value: "true"
+      - key: WORKER_PARALLELISM
+        value: "2"
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET
         generateValue: true
-
-  - type: worker
-    name: queueforge-worker
-    runtime: node
-    plan: starter
-    buildCommand: npm ci --include=dev && npm run build:server
-    startCommand: npm run start:worker
-    envVars:
-      - key: NODE_VERSION
-        value: 22.22.0
-      - key: NODE_ENV
-        value: production
-      - key: MONGODB_URI
+      - key: GROQ_API_KEY
         sync: false
-      - key: WORKER_PARALLELISM
-        value: "4"
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      # Comma-separated. Add your Vercel URL here, e.g. https://queueforge.vercel.app
+      - key: WEB_ORIGIN
+        sync: false

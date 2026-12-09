@@ -20,7 +20,7 @@ import { projectSchema, jobStatuses } from '@queueforge/shared';
 
 interface AppOptions {
   secret: string;
-  webOrigin: string;
+  webOrigin: string | string[];
   secureCookie?: boolean;
   metricsToken?: string;
   webDirectory?: string;
@@ -39,7 +39,8 @@ export function createApp(options: AppOptions) {
   app.use(helmet({ contentSecurityPolicy: {
     directives: { upgradeInsecureRequests: options.secureCookie ? [] : null },
   } }));
-  app.use(cors({ origin: options.webOrigin, credentials: true }));
+  const allowedOrigins = [options.webOrigin].flat();
+  app.use(cors({ origin: allowedOrigins, credentials: true }));
   app.use(express.json({ limit: '128kb' }));
   app.use(cookieParser());
 
@@ -54,7 +55,7 @@ export function createApp(options: AppOptions) {
   const { router, requireUser } = auth(options.secret, options.secureCookie ?? false);
   app.use('/api/auth', (request, response, next) => {
     const origin = request.get('origin');
-    if (origin && origin !== options.webOrigin) throw new HttpError(403, 'Origin is not allowed');
+    if (origin && !allowedOrigins.includes(origin)) throw new HttpError(403, 'Origin is not allowed');
     response.set('Cache-Control', 'no-store');
     next();
   }, router);
