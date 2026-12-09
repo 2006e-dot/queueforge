@@ -1,0 +1,8 @@
+{
+  "name": "@queueforge/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./dist/contracts.js", "./db": "./dist/db.js", "./jobs": "./dist/jobs.js" },
+  "dependencies": { "cron-parser": "^5.4.0", "mongoose": "^8.19.0", "zod": "^4.1.0" }
+}

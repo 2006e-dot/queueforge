@@ -1,0 +1,37 @@
+{
+  "name": "queueforge",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.12 <23" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "db": "node scripts/db.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:local": "node scripts/dev.mjs --local",
+    "watch:server": "tsc -b apps/backend apps/worker --watch --preserveWatchOutput",
+    "build:shared": "tsc -b packages/shared",
+    "build:server": "tsc -b apps/backend apps/worker",
+    "build": "npm run build:server && npm run build -w @queueforge/frontend",
+    "typecheck": "npm run build:server && npm run typecheck -w @queueforge/frontend",
+    "lint": "eslint apps packages scripts tests",
+    "test": "npm run build:shared && vitest run",
+    "start:api": "node --env-file-if-exists=.env apps/backend/dist/index.js",
+    "start:worker": "node --env-file-if-exists=.env apps/worker/dist/index.js",
+    "bench": "npm run build:server && node scripts/benchmark.mjs",
+    "indexes": "npm run build:shared && node scripts/explain.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.15.0",
+    "@types/supertest": "^6.0.3",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.39.0",
+    "globals": "^16.0.0",
+    "mongodb-memory-server-core": "^10.2.3",
+    "supertest": "^7.1.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.45.0",
+    "vitest": "^3.2.4"
+  }
+}

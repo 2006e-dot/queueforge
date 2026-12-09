@@ -1,0 +1,12 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "python.defaultInterpreterPath": "${workspaceFolder}/.tooling/agent-venv/Scripts/python.exe",
+  "python.analysis.extraPaths": ["${workspaceFolder}/apps/backend/agent"],
+  "python.analysis.exclude": ["**/.tooling/**", "**/node_modules/**"],
+  "terminal.integrated.env.windows": {
+    "Path": "${workspaceFolder}\\.tooling\\node-v22.22.0-win-x64;${env:Path}"
+  },
+  "files.exclude": {
+    "**/__pycache__": true
+  }
+}

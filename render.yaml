@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: queueforge-api
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: worker
+    name: queueforge-worker
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build:server
+    startCommand: npm run start:worker
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: WORKER_PARALLELISM
+        value: "4"

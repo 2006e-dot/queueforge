@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+**/dist
+.tooling
+.git
+.env
+.env.*
+coverage
+test-results
+
+**/__pycache__
+**/*.pyc

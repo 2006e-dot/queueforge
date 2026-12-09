@@ -1,0 +1,60 @@
+x-queueforge: &queueforge
+  image: queueforge:local
+  build: .
+  depends_on:
+    mongo:
+      condition: service_healthy
+  environment: &queueforge-env
+    NODE_ENV: development
+    MONGODB_URI: mongodb://mongo:27017/queueforge?replicaSet=rs0
+    WEB_ORIGIN: http://localhost:4000
+    COOKIE_SECURE: "false"
+    JWT_SECRET: ${JWT_SECRET:-local-compose-only-change-before-deployment-3d16}
+    METRICS_TOKEN: ${METRICS_TOKEN:-}
+    WEBHOOK_ALLOWED_HOSTS: ${WEBHOOK_ALLOWED_HOSTS:-}
+
+services:
+  mongo:
+    image: mongo:8.2
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { quit(db.hello().isWritablePrimary ? 0 : 1) } catch (_) { quit(1) }"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+
+  mongo-init:
+    image: mongo:8.2
+    depends_on:
+      mongo:
+        condition: service_started
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        until mongosh --host mongo --quiet --eval 'if (!db.hello().setName) { rs.initiate({_id:"rs0",members:[{_id:0,host:"mongo:27017"}]}) }'; do
+          sleep 2
+        done
+
+  api:
+    <<: *queueforge
+    command: ["node", "apps/backend/dist/index.js"]
+    environment:
+      <<: *queueforge-env
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+    ports:
+      - "127.0.0.1:4000:4000"
+
+  worker:
+    <<: *queueforge
+    command: ["node", "apps/worker/dist/index.js"]
+    environment:
+      <<: *queueforge-env
+      WORKER_PARALLELISM: ${WORKER_PARALLELISM:-4}
+
+volumes:
+  mongo-data:

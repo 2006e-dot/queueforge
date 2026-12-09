@@ -1,0 +1,8 @@
+{
+  "name": "@queueforge/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "predev": "tsc -b", "dev": "node --watch --env-file-if-exists=../../.env dist/index.js" },
+  "dependencies": { "@queueforge/shared": "1.0.0", "ipaddr.js": "^2.2.0" }
+}
