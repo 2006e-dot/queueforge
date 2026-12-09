@@ -2,10 +2,10 @@
 
 ## Free setup (Render free + Vercel + MongoDB Atlas M0)
 
-`render.yaml` deploys one free Docker web service on Render that runs the API, the Python LangGraph agent and, because `RUN_WORKER=true`, the job worker as a child process (Render's free plan has no background workers). `vercel.json` builds the React app on Vercel and forwards `/api/*` and `/docs/*` to `https://queueforge-api.onrender.com`, so the browser sees one origin and the refresh cookie works.
+`render.yaml` deploys one free Docker web service on Render that runs the API, the Python LangGraph agent and, because `RUN_WORKER=true`, the job worker as a child process (Render's free plan has no background workers). `vercel.json` builds the React app on Vercel and forwards `/api/*` and `/docs/*` to `https://queueforge-api-74xq.onrender.com`, so the browser sees one origin and the refresh cookie works.
 
 1. **Atlas:** create a free M0 cluster, a database user, allow `0.0.0.0/0` under Network Access (free Render services have no fixed outbound IPs), and copy the driver connection string with `/queueforge` before the `?`.
-2. **Render:** New → Blueprint → select this repository. Enter `MONGODB_URI`, `GROQ_API_KEY`, and leave `WEB_ORIGIN` empty for now. Note the service URL. If it is not exactly `https://queueforge-api.onrender.com`, update both destinations in `vercel.json` and push.
+2. **Render:** New → Blueprint → select this repository. Enter `MONGODB_URI`, `GROQ_API_KEY`, and leave `WEB_ORIGIN` empty for now. Note the service URL. If it is not exactly `https://queueforge-api-74xq.onrender.com`, update both destinations in `vercel.json` and push.
 3. **Vercel:** Add New → Project → import this repository with the root directory left at the repository root. `vercel.json` supplies the build settings.
 4. **Connect them:** set `WEB_ORIGIN` on Render to your Vercel URL (comma-separate several origins) and redeploy.
 
