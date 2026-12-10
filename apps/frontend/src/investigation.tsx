@@ -99,7 +99,7 @@ export function InvestigationModal({ projectId, jobs, onClose }: { projectId: st
         </select></label>
         <label>What should the agent investigate?<textarea name="question" rows={3} required maxLength={400}
           defaultValue="Why did this job fail, and should I replay it?" /></label>
-        <p className="investigation-note">If Groq is configured, the agent shares your question and sanitized job facts. Keep secrets out of your question.</p>
+        <p className="investigation-note">The agent shares your question and sanitized job facts</p>
         <ErrorNotice error={start.error} />
         <button className="button button-primary" disabled={start.isPending}>
           {start.isPending ? <LoaderCircle className="spin" size={16} /> : <FlaskConical size={16} />}
